@@ -1,0 +1,2 @@
+# No third-party dependencies — analyze.py uses the Python standard library only.
+# Requires Python 3.8+.

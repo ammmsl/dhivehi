@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>How Dhivehi uses the "tune" of the voice — a quick test</title>
+  <style>
+    :root {
+      --fg: #1a1a1a;
+      --muted: #555;
+      --line: #d9d9d9;
+      --accent: #2b5797;
+      --guess-bg: #f0f0f0;
+      --guess-fg: #444;
+      --ok-bg: #e6f4ea;
+      --ok-fg: #1e6b34;
+      --err-bg: #fdecea;
+      --err-fg: #a61b1b;
+      --maxw: 44rem;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fg);
+      line-height: 1.55;
+      margin: 0;
+      padding: 1rem;
+      background: #fff;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; }
+    h1 { font-size: 1.5rem; line-height: 1.25; }
+    h2 { font-size: 1.2rem; margin-top: 0; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+    .intro p { margin: 0.6rem 0; }
+    hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
+    section.test, section.block {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 1.5rem 0;
+    }
+    blockquote.howto {
+      background: var(--guess-bg);
+      border-left: 4px solid var(--accent);
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      color: var(--guess-fg);
+    }
+    label { display: block; margin: 0.5rem 0 0.25rem; }
+    .field-label { font-weight: 600; }
+    .hint { color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+    input[type="text"], textarea {
+      width: 100%;
+      font: inherit;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    textarea { min-height: 3.2rem; resize: vertical; }
+    fieldset { border: none; padding: 0; margin: 0.5rem 0; }
+    fieldset legend { font-weight: 600; padding: 0; }
+    .choice {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 0.4rem 0;
+      cursor: pointer;
+    }
+    .choice input { margin-top: 0.3rem; flex: none; }
+    .choice span { flex: 1; }
+    .subq { margin: 0.9rem 0; }
+    .guess {
+      display: none;
+      background: var(--guess-bg);
+      color: var(--guess-fg);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+    }
+    .guess.show { display: block; }
+    .guess strong { color: var(--fg); }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    .grid-wrap { overflow-x: auto; }
+    th, td { border: 1px solid var(--line); padding: 0.45rem 0.4rem; text-align: center; vertical-align: middle; }
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { background: #fafafa; font-size: 0.85rem; }
+    caption { caption-side: top; text-align: left; font-weight: 600; margin-bottom: 0.3rem; }
+    .grid-q { font-size: 0.9rem; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.4rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    button:disabled { opacity: 0.55; cursor: default; }
+    #status { margin-top: 0.9rem; padding: 0.7rem 0.85rem; border-radius: 8px; display: none; }
+    #status.ok { display: block; background: var(--ok-bg); color: var(--ok-fg); }
+    #status.err { display: block; background: var(--err-bg); color: var(--err-fg); }
+    #thankyou { display: none; }
+    #thankyou.show { display: block; }
+    #form-wrap.hidden { display: none; }
+    .debrief h3 { margin-bottom: 0.3rem; }
+    .debrief .guess { display: block; }
+    .skip-note { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+    @media (max-width: 480px) {
+      body { padding: 0.75rem; }
+      h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div id="form-wrap">
+  <h1>How Dhivehi uses the "tune" of the voice — a quick test</h1>
+  <p class="meta"><strong>For:</strong> native Dhivehi speakers. <strong>No linguistics knowledge needed.</strong> <strong>Time:</strong> ~10–15 minutes.</p>
+
+  <div class="intro">
+    <p>Thanks for helping. We're checking a hunch about how Dhivehi works, and the only person who can confirm or kill the hunch is a native speaker going on instinct — which is you. There are no trick questions and no right answers we're hoping for. If your gut says the opposite of what we guessed, that is the most useful result you can give us, so please don't smooth it over.</p>
+
+    <h2>The one idea behind the whole test</h2>
+    <p>Languages use the <strong>pitch of the voice</strong> — the up-and-down "melody" or "tune" — in two very different ways.</p>
+    <ul>
+      <li>In some languages, pitch tells <strong>words apart</strong>. In Mandarin Chinese the syllable <em>ma</em> means different things depending only on the tune: said flat it means "mother," said with a rising tune it means "hemp," and so on. Same sounds, different melody, <em>different word</em>.</li>
+      <li>In other languages, pitch is <strong>never</strong> used to tell words apart. It only does sentence-level jobs — marking a question, showing emotion, adding emphasis. In English, "cat" means cat whether you say it high, low, rising, or falling. To tell words apart, English uses the actual sounds, not the tune.</li>
+    </ul>
+    <p>Our hunch is that <strong>Dhivehi is the second kind</strong> — that it does <em>not</em> use pitch to tell words apart, and instead tells words apart using things like <strong>how long a vowel is held</strong> and <strong>whether a consonant is doubled</strong>. The questions below check that from five different angles.</p>
+
+    <blockquote class="howto">
+      <strong>How to answer:</strong> Give Dhivehi examples in Thaana or Latin script — whichever is faster for you. Don't overthink; first instinct is best. It helps if you <strong>answer each question before reading the grey "What we guessed" note under it.</strong>
+    </blockquote>
+  </div>
+
+  <hr>
+
+  <form id="survey" novalidate>
+
+    <!-- ABOUT YOU -->
+    <section class="block">
+      <h2>About you <span class="hint">(optional, but useful)</span></h2>
+      <label class="field-label" for="dialect_atoll">Which dialect/atoll do you speak natively? <span class="hint">(e.g. Malé, Addu, Huvadhu, Mulaku, other)</span></label>
+      <input type="text" id="dialect_atoll" name="dialect_atoll" dir="auto" autocomplete="off">
+
+      <label class="field-label" for="knows_other_dialects">Do you also speak/understand other Dhivehi dialects well?</label>
+      <input type="text" id="knows_other_dialects" name="knows_other_dialects" dir="auto" autocomplete="off">
+
+      <label class="field-label" for="other_languages">Other languages you speak fluently?</label>
+      <input type="text" id="other_languages" name="other_languages" dir="auto" autocomplete="off">
+
+      <label class="field-label" for="contact">Your name or a contact, if you're happy to be credited / followed up with <span class="hint">(optional — leave blank to stay anonymous)</span></label>
+      <input type="text" id="contact" name="contact" dir="auto" autocomplete="off">
+    </section>
+
+    <!-- TEST 1 -->
+    <section class="test" data-test="t1">
+      <h2>Test 1 — Does the <em>melody</em> alone ever change a word's meaning?</h2>
+      <p>In Dhivehi, try to find <strong>two words made of exactly the same sounds</strong> — same consonants, same vowels, vowels held for the same length, emphasis in the same place — that mean <strong>different things only because the pitch/melody is different</strong> (one said with a rising tune, say, and one with a falling tune).</p>
+      <p>Really try to find one. It's fine if you can't.</p>
+      <fieldset>
+        <legend>Your answer:</legend>
+        <label class="choice"><input type="radio" name="t1_choice" value="none_found"><span>I tried and I can't find any such pair.</span></label>
+        <label class="choice"><input type="radio" name="t1_choice" value="found_pair"><span>Yes, I found one — here it is, with what each version means:</span></label>
+      </fieldset>
+      <label for="t1_example" class="hint">If you found a pair, write it here (with what each version means):</label>
+      <textarea id="t1_example" name="t1_example" dir="auto"></textarea>
+      <div class="guess" data-guess="t1"><strong>What we guessed:</strong> We expect you'll find <strong>none</strong> — that Dhivehi never uses melody alone to tell two words apart. If you did find a real one, that's a big deal and exactly what we want to know.</div>
+    </section>
+
+    <!-- TEST 2 -->
+    <section class="test" data-test="t2">
+      <h2>Test 2 — Does <em>length</em> or <em>doubling</em> change a word's meaning?</h2>
+      <p>Now the opposite. Can you give pairs of real Dhivehi words where the <strong>only</strong> difference is one of these, and the meaning changes:</p>
+      <div class="subq">
+        <label class="field-label" for="t2_vowel_length_example">(a) a short vowel vs the same vowel held long:</label>
+        <textarea id="t2_vowel_length_example" name="t2_vowel_length_example" dir="auto"></textarea>
+      </div>
+      <div class="subq">
+        <label class="field-label" for="t2_doubled_consonant_example">(b) a single consonant vs a doubled (long) consonant:</label>
+        <textarea id="t2_doubled_consonant_example" name="t2_doubled_consonant_example" dir="auto"></textarea>
+      </div>
+      <div class="guess" data-guess="t2"><strong>What we guessed:</strong> We expect these to be <strong>easy</strong> — that Dhivehi leans heavily on vowel length and doubled consonants to tell words apart. If these are hard to find or feel forced, tell us.</div>
+    </section>
+
+    <!-- TEST 3 -->
+    <section class="test" data-test="t3">
+      <h2>Test 3 — How do you turn a statement into a yes/no question?</h2>
+      <p><strong>(a)</strong> Take a plain statement (something like "you are going"). Can you turn it into a <strong>yes/no question</strong> <em>only</em> by changing your tone of voice at the end, keeping the <strong>exact same words</strong> in the <strong>same order</strong>?</p>
+      <fieldset>
+        <legend class="hint">Your answer:</legend>
+        <label class="choice"><input type="radio" name="t3a_choice" value="tune_alone"><span>Yes, the tune alone is enough.</span></label>
+        <label class="choice"><input type="radio" name="t3a_choice" value="must_change"><span>No, I have to change or add something.</span></label>
+      </fieldset>
+      <label for="t3a_example" class="hint">Example (if tune alone is enough) — or what you change/add (if not):</label>
+      <textarea id="t3a_example" name="t3a_example" dir="auto"></textarea>
+
+      <div class="subq">
+        <label class="field-label" for="t3b_question_marker"><strong>(b)</strong> Is there also a small <strong>word or ending</strong> you add to mark a question? <span class="hint">(Does <em>-tha</em> sound right, or is it something else? — correct me, I'm not a native speaker.)</span></label>
+        <textarea id="t3b_question_marker" name="t3b_question_marker" dir="auto"></textarea>
+      </div>
+      <div class="guess" data-guess="t3"><strong>What we guessed:</strong> We expect <strong>both</strong> to work — that you can ask by tune alone <em>and</em> there's a question marker. Both being available is a sign pitch is "free" for sentence-jobs, the way it is in English.</div>
+    </section>
+
+    <!-- TEST 4 -->
+    <section class="test" data-test="t4">
+      <h2>Test 4 — Does <em>where you put the emphasis</em> change a word's meaning?</h2>
+      <p>"Emphasis" here means the syllable you say a little stronger or louder. Pick a longer word (three or more syllables). Say it with the emphasis in its normal place, then deliberately move the emphasis to a <strong>different</strong> syllable.</p>
+      <p>When you move it, does the word ever <strong>mean something different</strong> — or does it just sound <strong>odd / foreign / wrong</strong>, while still meaning the same thing?</p>
+      <fieldset>
+        <legend>Your answer:</legend>
+        <label class="choice"><input type="radio" name="t4_choice" value="odd_same_meaning"><span>It just sounds odd; the meaning stays the same.</span></label>
+        <label class="choice"><input type="radio" name="t4_choice" value="changes_meaning"><span>It can actually change the meaning.</span></label>
+      </fieldset>
+      <label for="t4_example" class="hint">If it can change the meaning, give an example:</label>
+      <textarea id="t4_example" name="t4_example" dir="auto"></textarea>
+      <div class="guess" data-guess="t4"><strong>What we guessed:</strong> We expect the meaning to <strong>stay the same</strong> — that moving the emphasis sounds off but never makes it a different word.</div>
+    </section>
+
+    <!-- TEST 5 -->
+    <section class="test" data-test="t5">
+      <h2>Test 5 — The "melody" of other dialects <span class="hint">(only if you know one well)</span></h2>
+      <p class="skip-note">Skip this if Malé is the only Dhivehi you know well.</p>
+      <p>If you speak or know a southern dialect (Addu, Huvadhu, Mulaku) or any other variety as well as Malé: when you compare them, does the <strong>melody / tune</strong> of the other dialect strike you as noticeably different from Malé — in a way that's about the <em>tune itself</em>, not just different words or different sounds? Can you describe how?</p>
+      <label for="t5_dialect_notes" class="hint">Your answer:</label>
+      <textarea id="t5_dialect_notes" name="t5_dialect_notes" dir="auto"></textarea>
+      <div class="guess" data-guess="t5"><strong>What we guessed:</strong> We genuinely <strong>don't know</strong> the answer to this one — it isn't written down anywhere. Whatever you notice here is new information.</div>
+    </section>
+
+    <!-- SUMMARY GRID -->
+    <section class="block">
+      <h2>Quick summary <span class="hint">(tick one per row)</span></h2>
+      <div class="grid-wrap">
+      <table>
+        <caption class="hint">One choice per row.</caption>
+        <thead>
+          <tr><th>#</th><th>Question</th><th>Confirmed our guess</th><th>Went the other way</th><th>Not sure</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td><td class="grid-q">Melody alone never changes a word</td>
+            <td><input type="radio" name="grid_q1" value="confirmed" aria-label="Q1 confirmed our guess"></td>
+            <td><input type="radio" name="grid_q1" value="other" aria-label="Q1 went the other way"></td>
+            <td><input type="radio" name="grid_q1" value="unsure" aria-label="Q1 not sure"></td>
+          </tr>
+          <tr>
+            <td>2</td><td class="grid-q">Length / doubling change words easily</td>
+            <td><input type="radio" name="grid_q2" value="confirmed" aria-label="Q2 confirmed our guess"></td>
+            <td><input type="radio" name="grid_q2" value="other" aria-label="Q2 went the other way"></td>
+            <td><input type="radio" name="grid_q2" value="unsure" aria-label="Q2 not sure"></td>
+          </tr>
+          <tr>
+            <td>3</td><td class="grid-q">Questions by tune <em>and</em> by a marker</td>
+            <td><input type="radio" name="grid_q3" value="confirmed" aria-label="Q3 confirmed our guess"></td>
+            <td><input type="radio" name="grid_q3" value="other" aria-label="Q3 went the other way"></td>
+            <td><input type="radio" name="grid_q3" value="unsure" aria-label="Q3 not sure"></td>
+          </tr>
+          <tr>
+            <td>4</td><td class="grid-q">Moving emphasis doesn't change meaning</td>
+            <td><input type="radio" name="grid_q4" value="confirmed" aria-label="Q4 confirmed our guess"></td>
+            <td><input type="radio" name="grid_q4" value="other" aria-label="Q4 went the other way"></td>
+            <td><input type="radio" name="grid_q4" value="unsure" aria-label="Q4 not sure"></td>
+          </tr>
+          <tr>
+            <td>5</td><td class="grid-q">Dialect melody differs (open)</td>
+            <td><input type="radio" name="grid_q5" value="confirmed" aria-label="Q5 confirmed our guess"></td>
+            <td><input type="radio" name="grid_q5" value="other" aria-label="Q5 went the other way"></td>
+            <td><input type="radio" name="grid_q5" value="unsure" aria-label="Q5 not sure"></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <label class="field-label" for="final_notes">Anything else you noticed about how Dhivehi "sounds" that these questions missed?</label>
+      <textarea id="final_notes" name="final_notes" dir="auto"></textarea>
+    </section>
+
+    <button type="submit" id="submit-btn">Submit my answers</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+  </div>
+
+  <!-- THANK YOU / DEBRIEF -->
+  <div id="thankyou">
+    <h1>Thank you — your answers are saved.</h1>
+    <p>That's exactly the kind of native-speaker instinct the textbooks don't have. We appreciate it.</p>
+    <div id="debrief" class="debrief"></div>
+    <hr>
+    <p class="meta"><em>Why this matters:</em> Dhivehi's prosody — its rhythm and melody — is barely described anywhere in writing, even though its grammar and individual sounds are. We're testing whether it behaves like its closest relative (Sinhala) and most of its wider family: telling words apart by timing (length, doubling) rather than by pitch. Your answers are the data the textbooks don't have. Thank you.</p>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+
+/* SHOW_PREDICTIONS controls when each test's grey "What we guessed" note appears.
+   "after-answer" (default): revealed once that test has been answered.
+   "blind": hidden the whole way through; shown only on the post-submit debrief.   */
+const SHOW_PREDICTIONS = "after-answer";
+
+/* Supabase project credentials. Paste these in after creating the project.
+   The anon key is SAFE to ship in client code: Row-Level Security on the
+   `responses` table is set to INSERT-only with no public SELECT, so this key
+   can only add rows, never read them. NEVER put the service-role key here. */
+const SUPABASE_URL = "https://zbqnogryaimpuvwjjgkn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_4Fodygv6T-8mxKtHyDg6sA_qUt9Ssf6";
+
+const STORAGE_KEY = "dhivehi-sound-test-draft-v1";
+
+/* ============================================================
+   BACKEND — swap this one function to change storage backend.
+   Receives the full payload object; throws on failure.
+   ============================================================ */
+async function submitResponse(payload) {
+  const res = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/responses", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error("Backend returned " + res.status + " " + res.statusText + (detail ? " — " + detail : ""));
+  }
+}
+
+/* ============================================================
+   FORM PLUMBING
+   ============================================================ */
+const form = document.getElementById("survey");
+const TEXT_FIELDS = [
+  "dialect_atoll", "knows_other_dialects", "other_languages", "contact",
+  "t1_example", "t2_vowel_length_example", "t2_doubled_consonant_example",
+  "t3a_example", "t3b_question_marker", "t4_example", "t5_dialect_notes", "final_notes"
+];
+const RADIO_FIELDS = [
+  "t1_choice", "t3a_choice", "t4_choice",
+  "grid_q1", "grid_q2", "grid_q3", "grid_q4", "grid_q5"
+];
+
+/* ---- localStorage persistence ---- */
+function collectDraft() {
+  const d = {};
+  TEXT_FIELDS.forEach(n => { d[n] = (form.elements[n] && form.elements[n].value) || ""; });
+  RADIO_FIELDS.forEach(n => {
+    const checked = form.querySelector('input[name="' + n + '"]:checked');
+    d[n] = checked ? checked.value : null;
+  });
+  return d;
+}
+function saveDraft() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectDraft())); } catch (e) {}
+}
+function restoreDraft() {
+  let d;
+  try { d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { d = null; }
+  if (!d) return;
+  TEXT_FIELDS.forEach(n => { if (d[n] != null && form.elements[n]) form.elements[n].value = d[n]; });
+  RADIO_FIELDS.forEach(n => {
+    if (d[n] == null) return;
+    const el = form.querySelector('input[name="' + n + '"][value="' + d[n] + '"]');
+    if (el) el.checked = true;
+  });
+}
+
+/* ---- prediction reveal ---- */
+function revealGuess(testId) {
+  if (SHOW_PREDICTIONS !== "after-answer") return;
+  const g = document.querySelector('.guess[data-guess="' + testId + '"]');
+  if (g) g.classList.add("show");
+}
+function wirePredictions() {
+  document.querySelectorAll("section.test").forEach(section => {
+    const testId = section.getAttribute("data-test");
+    // A test counts as "answered" on first interaction with any of its inputs.
+    section.addEventListener("change", () => revealGuess(testId));
+    section.addEventListener("input", () => revealGuess(testId));
+  });
+}
+function reapplyRevealedGuesses() {
+  // After restoring a draft, reveal guesses for tests that already have an answer.
+  if (SHOW_PREDICTIONS !== "after-answer") return;
+  document.querySelectorAll("section.test").forEach(section => {
+    const testId = section.getAttribute("data-test");
+    const hasText = Array.from(section.querySelectorAll("textarea, input[type=text]")).some(el => el.value.trim());
+    const hasRadio = !!section.querySelector("input[type=radio]:checked");
+    if (hasText || hasRadio) revealGuess(testId);
+  });
+}
+
+/* ---- submission ---- */
+function buildPayload() {
+  const d = collectDraft();
+  // Empty strings -> null so the DB stores clean nulls rather than "".
+  const payload = {};
+  Object.keys(d).forEach(k => {
+    const v = d[k];
+    payload[k] = (typeof v === "string" && v.trim() === "") ? null : v;
+  });
+  return payload;
+}
+
+function showDebrief() {
+  const debrief = document.getElementById("debrief");
+  if (SHOW_PREDICTIONS !== "blind") return;
+  const guesses = document.querySelectorAll("#form-wrap .guess");
+  let html = "<h2>What we'd guessed</h2><p class='meta'>You answered without seeing these — here's what we expected for each test:</p>";
+  guesses.forEach(g => { html += "<div class='guess'>" + g.innerHTML + "</div>"; });
+  debrief.innerHTML = html;
+}
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const btn = document.getElementById("submit-btn");
+  const status = document.getElementById("status");
+  status.className = "";
+  status.textContent = "";
+  btn.disabled = true;
+  btn.textContent = "Submitting…";
+  try {
+    await submitResponse(buildPayload());
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {}
+    showDebrief();
+    document.getElementById("form-wrap").classList.add("hidden");
+    document.getElementById("thankyou").classList.add("show");
+    window.scrollTo(0, 0);
+  } catch (err) {
+    status.className = "err";
+    status.textContent = "Sorry — that didn't save (" + err.message + "). Your answers are still here; please try again in a moment.";
+    btn.disabled = false;
+    btn.textContent = "Submit my answers";
+  }
+});
+
+/* ---- init ---- */
+restoreDraft();
+wirePredictions();
+reapplyRevealedGuesses();
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+</script>
+</body>
+</html>
